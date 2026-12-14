@@ -32,6 +32,7 @@ export default async function getUsers(signal?: AbortSignal): Promise<User[]> {
     }
 
     const result: User[] = await response.json();
+
     return result;
   } catch (error) {
     // A cancelled request isn't a real error, so don't log it

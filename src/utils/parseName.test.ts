@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import parseName from './parseName';
 
 describe('parseName', () => {
-    it('separates all name parts', () => {
-      expect(parseName('Mr. Dennis Schulist Jr.')).toEqual({
-        title: 'Mr.',
-        first: 'Dennis',
-        last: 'Schulist',
-        suffix: 'Jr.',
+  it('separates all name parts', () => {
+    expect(parseName('Mr. Dennis Schulist Jr.')).toEqual({
+      title: 'Mr.',
+      first: 'Dennis',
+      last: 'Schulist',
+      suffix: 'Jr.',
     });
   });
 
@@ -26,11 +26,11 @@ describe('parseName', () => {
     });
   });
 
-    it('separates a trailing suffix', () => {
+  it('separates a trailing suffix', () => {
     expect(parseName('Dennis Schulist V')).toEqual({
       first: 'Dennis',
       last: 'Schulist',
-      suffix: 'V'
+      suffix: 'V',
     });
   });
 });
