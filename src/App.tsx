@@ -1,5 +1,5 @@
-import './App.css';
 import { useState, useEffect } from 'react';
+import Stack from '@mui/material/Stack';
 import TypeAhead, { type UserOption } from './components/TypeAhead';
 import AddressCard from './components/AddressCard';
 import fetchUsers, { type User } from './api/usersService';
@@ -33,7 +33,16 @@ function App() {
   }, []);
 
   return (
-    <section id="center">
+    <Stack
+      component="main"
+      spacing={3}
+      sx={{
+        minHeight: '100svh',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: 3,
+      }}
+    >
       <TypeAhead
         users={users}
         isLoading={isLoading}
@@ -41,7 +50,7 @@ function App() {
         onSelect={setSelectedUser}
       />
       {selectedUser && <AddressCard {...selectedUser} />}
-    </section>
+    </Stack>
   );
 }
 

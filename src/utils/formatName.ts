@@ -8,6 +8,6 @@ export default function formatName({
 }: NameParts): string {
   const titleString = title ? ` (${title})` : title;
   const suffixString = suffix ? ` ${suffix}` : suffix;
-  
+
   return `${last}${suffixString}, ${first}${titleString}`;
 }
