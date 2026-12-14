@@ -1,5 +1,7 @@
 # User Address Lookup
 
+[![CI](https://github.com/snikas/user-address-lookup/actions/workflows/ci.yml/badge.svg)](https://github.com/snikas/user-address-lookup/actions/workflows/ci.yml)
+
 A React and TypeScript app with an autocomplete search for looking up a user's address.
 Users are loaded from the [JSONPlaceholder Users endpoint](https://jsonplaceholder.typicode.com/users)
 with the Fetch API. Suggestions are sorted by last name and shown in the format
