@@ -7,6 +7,8 @@ Users are loaded from the [JSONPlaceholder Users endpoint](https://jsonplacehold
 with the Fetch API. Suggestions are sorted by last name and shown in the format
 `{Last Name} {Suffix}, {First Name} (Title)`. Selecting a user shows their name and address.
 
+![The app with "Schulist, Dennis (Mrs.)" selected and the address card showing street, suite and zip code](docs/screenshot.png)
+
 ## Tech stack
 
 - React 19 and TypeScript
@@ -19,14 +21,14 @@ with the Fetch API. Suggestions are sorted by last name and shown in the format
 
 ### Prerequisites
 
-- Node.js 20.19+ or 22.12+ (required by Vite)
+- Node.js 22.12+
 - [pnpm](https://pnpm.io/installation)
 
 ### Install and run
 
 ```sh
-git clone https://github.com/<your-username>/react-autocomplete.git
-cd react-autocomplete
+git clone https://github.com/snikas/user-address-lookup.git
+cd user-address-lookup
 pnpm install
 pnpm dev
 ```
@@ -35,15 +37,16 @@ Then open the URL Vite prints, usually http://localhost:5173.
 
 ### Scripts
 
-| Command         | What it does                        |
-| --------------- | ----------------------------------- |
-| `pnpm dev`      | Start the development server        |
-| `pnpm build`    | Type-check and build for production |
-| `pnpm preview`  | Serve the production build locally  |
-| `pnpm test`     | Run the unit tests in watch mode    |
-| `pnpm test:run` | Run the unit tests once             |
-| `pnpm lint`     | Lint with oxlint                    |
-| `pnpm format`   | Format the code with Prettier       |
+| Command             | What it does                            |
+| ------------------- | --------------------------------------- |
+| `pnpm dev`          | Start the development server            |
+| `pnpm build`        | Type-check and build for production     |
+| `pnpm preview`      | Serve the production build locally      |
+| `pnpm test`         | Run the unit tests in watch mode        |
+| `pnpm test:run`     | Run the unit tests once                 |
+| `pnpm lint`         | Lint with oxlint                        |
+| `pnpm format`       | Format the code with Prettier           |
+| `pnpm format:check` | Check formatting without changing files |
 
 ## How it works
 
@@ -68,3 +71,11 @@ Limitations:
 
 - A middle name is treated as part of the last name. For example, `John Paul Smith` gives `Paul Smith, John`. Telling a middle name apart from a multi-word surname would need a list of surname particles, which is beyond what the data requires.
 - Titles and suffixes not in the lists above are treated as part of the name.
+
+## Lighthouse
+
+![Lighthouse scores: 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO](docs/lighthouse.png)
+
+Measured against the production build (desktop):
+
+    pnpm build && pnpm preview   # then run Lighthouse on http://localhost:4173
