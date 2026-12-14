@@ -5,18 +5,26 @@ import type { User } from '../api/usersService';
 interface TypeAheadProps {
   users: User[];
   isLoading: boolean;
+  error: string | null;
 }
 
-export default function TypeAhead({ users, isLoading }: TypeAheadProps) {
+export default function TypeAhead({ users, isLoading, error }: TypeAheadProps) {
   return (
     <Autocomplete
       disablePortal
       options={users}
       getOptionLabel={(user) => user.name}
       sx={{ width: 300 }}
-      renderInput={(params) => <TextField {...params} label="Person" />}
       loading={isLoading}
       getOptionKey={(user) => user.id}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label="Person"
+          error={Boolean(error)}
+          helperText={error}
+        />
+      )}
     />
   );
 }

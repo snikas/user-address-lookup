@@ -6,6 +6,7 @@ import fetchUsers, { type User } from './api/usersService';
 function App() {
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -15,7 +16,9 @@ function App() {
         setUsers(result);
       })
       .catch(() => {
-        // Cancelled or failed: keep the list empty
+        if (!controller.signal.aborted) {
+          setError("Couldn't load people. Please try again later.");
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) {
@@ -28,7 +31,7 @@ function App() {
 
   return (
     <section id="center">
-      <TypeAhead users={users} isLoading={isLoading} />
+      <TypeAhead users={users} isLoading={isLoading} error={error} />
     </section>
   );
 }
