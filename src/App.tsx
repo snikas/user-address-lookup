@@ -1,7 +1,7 @@
-import "./App.css";
-import { useState, useEffect } from "react";
-import TypeAhead from "./components/TypeAhead";
-import fetchUsers, { type User } from "./api/usersService";
+import './App.css';
+import { useState, useEffect } from 'react';
+import TypeAhead from './components/TypeAhead';
+import fetchUsers, { type User } from './api/usersService';
 
 function App() {
   const [users, setUsers] = useState<User[]>([]);

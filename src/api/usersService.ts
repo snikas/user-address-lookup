@@ -23,7 +23,7 @@ export interface User {
 }
 
 export default async function getUsers(signal?: AbortSignal): Promise<User[]> {
-  const url = "https://jsonplaceholder.typicode.com/users";
+  const url = 'https://jsonplaceholder.typicode.com/users';
 
   try {
     const response = await fetch(url, { signal });

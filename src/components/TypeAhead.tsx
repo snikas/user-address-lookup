@@ -1,6 +1,6 @@
-import TextField from "@mui/material/TextField";
-import Autocomplete from "@mui/material/Autocomplete";
-import type { User } from "../api/usersService";
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+import type { User } from '../api/usersService';
 
 interface TypeAheadProps {
   users: User[];
