@@ -4,13 +4,21 @@ import Autocomplete from '@mui/material/Autocomplete';
 import type { User } from '../api/usersService';
 import { parseName, formatName } from '../utils';
 
+export type UserOption = User & { label: string };
+
 interface TypeAheadProps {
   users: User[];
   isLoading: boolean;
   error: string | null;
+  onSelect: (user: UserOption | null) => void;
 }
 
-export default function TypeAhead({ users, isLoading, error }: TypeAheadProps) {
+export default function TypeAhead({
+  users,
+  isLoading,
+  error,
+  onSelect,
+}: TypeAheadProps) {
   const options = useMemo(
     () =>
       users
@@ -40,6 +48,7 @@ export default function TypeAhead({ users, isLoading, error }: TypeAheadProps) {
           helperText={error}
         />
       )}
+      onChange={(_event, value) => onSelect(value)}
     />
   );
 }

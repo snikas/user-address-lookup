@@ -1,12 +1,15 @@
 import './App.css';
 import { useState, useEffect } from 'react';
-import TypeAhead from './components/TypeAhead';
+import TypeAhead, { type UserOption } from './components/TypeAhead';
+import AddressCard from './components/AddressCard';
 import fetchUsers, { type User } from './api/usersService';
 
 function App() {
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [selectedUser, setSelectedUser] = useState<UserOption | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,7 +34,13 @@ function App() {
 
   return (
     <section id="center">
-      <TypeAhead users={users} isLoading={isLoading} error={error} />
+      <TypeAhead
+        users={users}
+        isLoading={isLoading}
+        error={error}
+        onSelect={setSelectedUser}
+      />
+      {selectedUser && <AddressCard {...selectedUser} />}
     </section>
   );
 }
