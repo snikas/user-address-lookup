@@ -43,7 +43,7 @@ export default function TypeAhead({
       renderInput={(params) => (
         <TextField
           {...params}
-          label="Person"
+          label="Name"
           error={Boolean(error)}
           helperText={error}
         />

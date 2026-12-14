@@ -33,4 +33,13 @@ describe('parseName', () => {
       suffix: 'V',
     });
   });
+
+  it('accounts for multiple last names', () => {
+    expect(parseName('Mr. James Von Doe III')).toEqual({
+      title: 'Mr.',
+      first: 'James',
+      last: 'Von Doe',
+      suffix: 'III',
+    });
+  });
 });

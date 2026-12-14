@@ -24,7 +24,7 @@ export default function parseName(name: string): NameParts {
   }
 
   const first = nameParts[0];
-  const last = nameParts[nameParts.length - 1];
+  const last = nameParts.slice(1).join(' ');
 
   return {
     title,

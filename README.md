@@ -1,32 +1,68 @@
-# React + TypeScript + Vite
+# User Address Lookup
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and TypeScript app with an autocomplete search for looking up a user's address.
+Users are loaded from the [JSONPlaceholder Users endpoint](https://jsonplaceholder.typicode.com/users)
+with the Fetch API. Suggestions are sorted by last name and shown in the format
+`{Last Name} {Suffix}, {First Name} (Title)`. Selecting a user shows their name and address.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 and TypeScript
+- Vite
+- Material UI: Autocomplete, Card, Typography
+- Vitest for unit tests
+- oxlint and Prettier
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the Oxlint configuration
+- Node.js 20.19+ or 22.12+ (required by Vite)
+- [pnpm](https://pnpm.io/installation)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Install and run
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+git clone https://github.com/<your-username>/react-autocomplete.git
+cd react-autocomplete
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the URL Vite prints, usually http://localhost:5173.
+
+### Scripts
+
+| Command         | What it does                        |
+| --------------- | ----------------------------------- |
+| `pnpm dev`      | Start the development server        |
+| `pnpm build`    | Type-check and build for production |
+| `pnpm preview`  | Serve the production build locally  |
+| `pnpm test`     | Run the unit tests in watch mode    |
+| `pnpm test:run` | Run the unit tests once             |
+| `pnpm lint`     | Lint with oxlint                    |
+| `pnpm format`   | Format the code with Prettier       |
+
+## How it works
+
+- `src/api/usersService.ts` fetches the users. The request is cancelled if the component unmounts.
+- `src/utils/parseName.ts` splits a full name into title, first name, last name and suffix.
+- `src/utils/formatName.ts` builds the display label from those parts.
+- `src/components/TypeAhead.tsx` sorts the users by last name, then first name, and renders the MUI Autocomplete.
+- `src/components/AddressCard.tsx` shows the selected user's name and address.
+
+While the users load, the field shows a loading state. If the request fails, an error message appears below the field.
+
+## Name parsing assumptions
+
+The requirement says not to extrapolate titles or suffixes, so parsing only handles what the name itself contains:
+
+- **Title:** the first word, if it is one of `Mr.`, `Mrs.`, `Ms.`, `Miss` or `Dr.`
+- **Suffix:** the last word, if it is one of `Jr.`, `Sr.`, `II`, `III`, `IV` or `V`
+- **First name:** the first remaining word
+- **Last name:** every word after the first name, so `Mr. James Von Doe III` gives the last name `Von Doe`
+
+Limitations:
+
+- A middle name is treated as part of the last name. For example, `John Paul Smith` gives `Paul Smith, John`. Telling a middle name apart from a multi-word surname would need a list of surname particles, which is beyond what the data requires.
+- Titles and suffixes not in the lists above are treated as part of the name.
